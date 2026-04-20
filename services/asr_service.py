@@ -25,7 +25,7 @@ class ASRService:
         headers = {"Authorization": f"Token {self.api_key}"}
         try:
             self.ws = await websockets.connect(self.ws_url, additional_headers=headers)
-            logger.info("Deepgram ASR connected.")
+            logger.info("Deepgram ASR connected via raw WebSockets.")
         except Exception as e:
             logger.error(f"Failed to connect to Deepgram ASR: {e}")
             raise
